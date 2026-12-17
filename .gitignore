@@ -1,0 +1,21 @@
+# Dependencies & build outputs
+node_modules/
+.next/
+out/
+build/
+dist/
+
+# TypeScript & caches
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment & deployment
+.env*
+.vercel/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+
+# Local agent skills
+.agents/

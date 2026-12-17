@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #F7F3EA;
+  --color-surface: #FFFDF8;
+  --color-subtle: #EFE8D8;
+  --color-ceramic: #F3D27A;
+  --color-ceramic-soft: #FAF0D1;
+  --color-ochre: #C48A1A;
+  --color-ochre-dark: #9D6B0E;
+  --color-sage: #2E5240;
+  --color-sage-soft: #E3EDE7;
+  --color-ink: #1F1B16;
+  --color-umber: #665D50;
+  --color-border-warm: #E5DCCB;
+
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F7F3EA;
+    color: #1F1B16;
+  }
+
+  body {
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    background-color: #F7F3EA;
+    color: #1F1B16;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-cormorant), Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Dimensional Layering Elevation Scale (ui-ux-pro-max) */
+.elevation-1 {
+  box-shadow: 0 2px 6px rgba(31, 27, 22, 0.06);
+}
+.elevation-2 {
+  box-shadow: 0 8px 20px rgba(31, 27, 22, 0.08), 0 2px 6px rgba(196, 138, 26, 0.06);
+}
+.elevation-3 {
+  box-shadow: 0 16px 36px rgba(31, 27, 22, 0.12), 0 4px 12px rgba(196, 138, 26, 0.1);
+}
+.elevation-4 {
+  box-shadow: 0 24px 54px rgba(31, 27, 22, 0.16), 0 8px 20px rgba(196, 138, 26, 0.14);
+}
+
+.bg-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(196, 138, 26, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(196, 138, 26, 0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-dot-matrix {
+  background-image: radial-gradient(rgba(157, 107, 14, 0.16) 1.25px, transparent 1.25px);
+  background-size: 22px 22px;
+}
+
+.bg-diagonal-weave {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(196, 138, 26, 0.05) 0px,
+    rgba(196, 138, 26, 0.05) 1px,
+    transparent 1px,
+    transparent 18px
+  );
+}
+
+.bg-ceramic-aurora {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(243, 210, 122, 0.36), transparent 45%),
+    radial-gradient(circle at 85% 30%, rgba(46, 82, 64, 0.14), transparent 48%),
+    radial-gradient(circle at 50% 85%, rgba(196, 138, 26, 0.18), transparent 50%),
+    #F7F3EA;
+}
+
+.bg-sunburst-warm {
+  background:
+    conic-gradient(
+      from 180deg at 50% 0%,
+      rgba(243, 210, 122, 0.28) 0deg,
+      rgba(247, 243, 234, 0.4) 60deg,
+      rgba(46, 82, 64, 0.08) 140deg,
+      rgba(243, 210, 122, 0.24) 220deg,
+      rgba(247, 243, 234, 0.4) 300deg,
+      rgba(243, 210, 122, 0.28) 360deg
+    ),
+    #EFE8D8;
+}
+
+@keyframes auroraFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(32px, -22px, 0) scale(1.08);
+  }
+}
+
+.animate-aurora-slow {
+  animation: auroraFloat 14s ease-in-out infinite;
+}
+
+.animate-aurora-reverse {
+  animation: auroraFloat 18s ease-in-out infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurora-slow,
+  .animate-aurora-reverse {
+    animation: none;
+  }
+}
+
+/* Custom subtle warm scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F7F3EA;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D8CCB6;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C48A1A;
+}
