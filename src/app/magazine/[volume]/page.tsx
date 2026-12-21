@@ -167,8 +167,7 @@ export default function MagazineVolumePage() {
               <motion.article
                 key={item.id}
                 layout
-                onClick={() => setActivePiece(item)}
-                className="flex h-full cursor-pointer flex-col overflow-hidden rounded-3xl border border-border-warm bg-surface transition-all duration-300 hover:border-ochre/60 hover:bg-ceramic-soft/65 hover:shadow-xl"
+                className="flex h-full flex-col overflow-hidden rounded-3xl border border-border-warm bg-surface transition-all duration-300 hover:border-ochre/60 hover:bg-ceramic-soft/65 hover:shadow-xl"
               >
                 <div className="relative h-48 overflow-hidden">
                   <img
@@ -186,13 +185,19 @@ export default function MagazineVolumePage() {
                       {item.edition} • {item.readTime}
                     </p>
                     <h2 className="mt-2 font-serif text-xl font-bold text-ink">
-                      {item.title}
+                      <button
+                        type="button"
+                        onClick={() => setActivePiece(item)}
+                        className="rounded-md text-left transition-colors hover:text-ochre-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre cursor-pointer"
+                      >
+                        {item.title}
+                      </button>
                     </h2>
                     <p className="mt-2 text-sm text-umber line-clamp-3">
                       {item.excerpt}
                     </p>
                   </div>
-                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-border-warm pt-3 text-xs">
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border-warm pt-3 text-xs">
                     <div>
                       <span className="font-semibold text-ink">
                         {item.author}
@@ -201,16 +206,22 @@ export default function MagazineVolumePage() {
                         {item.batch}
                       </span>
                     </div>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        downloadPieceAsPdf(item);
-                      }}
-                      className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#181512] px-2.5 py-1.5 text-xs font-semibold text-[#F3D27A] transition-colors hover:bg-sage hover:text-surface cursor-pointer"
-                    >
-                      <Download className="h-3.5 w-3.5" /> Download PDF
-                    </button>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setActivePiece(item)}
+                        className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-border-warm bg-canvas px-2.5 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-ochre hover:bg-ceramic-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre cursor-pointer"
+                      >
+                        Read
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => downloadPieceAsPdf(item)}
+                        className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#181512] px-2.5 py-1.5 text-xs font-semibold text-[#F3D27A] transition-colors hover:bg-sage hover:text-surface cursor-pointer"
+                      >
+                        <Download className="h-3.5 w-3.5" /> Download PDF
+                      </button>
+                    </div>
                   </div>
                 </div>
               </motion.article>

@@ -21,3 +21,5 @@ Thumbs.db
 
 # Local agent skills
 .agents/
+
+.vercel

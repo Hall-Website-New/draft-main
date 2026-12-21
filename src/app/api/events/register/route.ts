@@ -22,12 +22,19 @@ export async function POST(req: NextRequest) {
     };
 
     const fullName = (body.fullName || user.name).trim();
-    const rollNumber = (body.rollNumber || user.rollNumber).trim().toUpperCase();
+    const canRegisterOnBehalf = user.role === "admin";
+    const rollNumber = (
+      canRegisterOnBehalf && body.rollNumber?.trim()
+        ? body.rollNumber
+        : user.rollNumber
+    )
+      .trim()
+      .toUpperCase();
     const roomNumber = (body.roomNumber || user.room).trim().toUpperCase();
 
     if (!body.eventId || !body.eventTitle || !fullName || !rollNumber || !roomNumber) {
       return NextResponse.json(
-        { error: "Full name, roll number, and room number are required." },
+        { error: "Event, full name, roll number, and room number are required." },
         { status: 400 }
       );
     }
@@ -42,7 +49,9 @@ export async function POST(req: NextRequest) {
     });
 
     return NextResponse.json({ registration }, { status: 201 });
-  } catch {
-    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+  } catch (err) {
+    const message =
+      err instanceof Error ? err.message : "Could not complete registration.";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

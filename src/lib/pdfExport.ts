@@ -1,5 +1,14 @@
 import { MagazinePiece } from "@/data/hallData";
 
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 function printHtmlToPdf(title: string, bodyHtml: string) {
   const iframe = document.createElement("iframe");
   iframe.style.position = "fixed";
@@ -8,17 +17,47 @@ function printHtmlToPdf(title: string, bodyHtml: string) {
   iframe.style.width = "0";
   iframe.style.height = "0";
   iframe.style.border = "0";
+  iframe.setAttribute("aria-hidden", "true");
+
+  let cleaned = false;
+  const cleanup = () => {
+    if (cleaned) return;
+    cleaned = true;
+    iframe.contentWindow?.removeEventListener("afterprint", cleanup);
+    window.removeEventListener("afterprint", cleanup);
+    iframe.remove();
+  };
+
+  iframe.addEventListener(
+    "load",
+    () => {
+      const win = iframe.contentWindow;
+      if (!win) {
+        cleanup();
+        return;
+      }
+      win.addEventListener("afterprint", cleanup, { once: true });
+      window.addEventListener("afterprint", cleanup, { once: true });
+      win.focus();
+      win.print();
+    },
+    { once: true }
+  );
+
   document.body.appendChild(iframe);
 
   const doc = iframe.contentWindow?.document;
-  if (!doc) return;
+  if (!doc) {
+    cleanup();
+    return;
+  }
 
   doc.open();
   doc.write(`<!DOCTYPE html>
 <html>
 <head>
   <meta charset="utf-8" />
-  <title>${title}</title>
+  <title>${escapeHtml(title)}</title>
   <style>
     body {
       font-family: Georgia, "Times New Roman", serif;
@@ -49,25 +88,17 @@ function printHtmlToPdf(title: string, bodyHtml: string) {
 </body>
 </html>`);
   doc.close();
-
-  setTimeout(() => {
-    iframe.contentWindow?.focus();
-    iframe.contentWindow?.print();
-    setTimeout(() => {
-      document.body.removeChild(iframe);
-    }, 1000);
-  }, 250);
 }
 
 export function downloadPieceAsPdf(piece: MagazinePiece) {
   printHtmlToPdf(
     piece.title,
     `
-      <div class="meta">The Crescograph • ${piece.edition} • ${piece.type}</div>
-      <h1>${piece.title}</h1>
-      <div class="byline">By ${piece.author} (${piece.batch}) • ${piece.readTime}</div>
-      <img src="${piece.coverImage}" alt="${piece.title}" />
-      <div class="content">${piece.content}</div>
+      <div class="meta">The Crescograph • ${escapeHtml(piece.edition)} • ${escapeHtml(piece.type)}</div>
+      <h1>${escapeHtml(piece.title)}</h1>
+      <div class="byline">By ${escapeHtml(piece.author)} (${escapeHtml(piece.batch)}) • ${escapeHtml(piece.readTime)}</div>
+      <img src="${escapeHtml(piece.coverImage)}" alt="${escapeHtml(piece.title)}" />
+      <div class="content">${escapeHtml(piece.content)}</div>
     `
   );
 }
@@ -81,10 +112,10 @@ export function downloadVolumeAsPdf(
   const piecesHtml = pieces
     .map(
       (p) => `
-      <div class="meta">${p.type} • ${p.readTime}</div>
-      <h2>${p.title}</h2>
-      <div class="byline">By ${p.author} (${p.batch})</div>
-      <div class="content">${p.content}</div>
+      <div class="meta">${escapeHtml(p.type)} • ${escapeHtml(p.readTime)}</div>
+      <h2>${escapeHtml(p.title)}</h2>
+      <div class="byline">By ${escapeHtml(p.author)} (${escapeHtml(p.batch)})</div>
+      <div class="content">${escapeHtml(p.content)}</div>
       <hr class="divider" />
     `
     )
@@ -93,8 +124,8 @@ export function downloadVolumeAsPdf(
   printHtmlToPdf(
     `${volume} - ${theme}`,
     `
-      <div class="meta">The Crescograph • Hall Digital Magazine • ${year}</div>
-      <h1>${volume}: ${theme}</h1>
+      <div class="meta">The Crescograph • Hall Digital Magazine • ${escapeHtml(year)}</div>
+      <h1>${escapeHtml(volume)}: ${escapeHtml(theme)}</h1>
       <hr class="divider" />
       ${piecesHtml || "<p>No pieces archived in this volume yet.</p>"}
     `

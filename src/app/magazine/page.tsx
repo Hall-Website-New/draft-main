@@ -31,6 +31,8 @@ export default function MagazinePage() {
   const [featuredIndex, setFeaturedIndex] = useState(0);
   const [submitOpen, setSubmitOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const shouldReduceMotion = useReducedMotion();
 
@@ -48,23 +50,33 @@ export default function MagazinePage() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const form = e.currentTarget;
-    const fd = new FormData(form);
-    const res = await fetch("/api/magazine/submit", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        authorName: fd.get("authorName"),
-        batch: fd.get("batch"),
-        email: fd.get("email"),
-        phone: fd.get("phone"),
-        category: fd.get("category"),
-        title: fd.get("title"),
-        content: fd.get("content"),
-        mediaFileName: selectedFile?.name || "",
-      }),
-    });
-    if (res.ok) {
+    setSubmitError(null);
+    setSubmitting(true);
+    try {
+      const form = e.currentTarget;
+      const fd = new FormData(form);
+      if (selectedFile) {
+        fd.set("mediaFile", selectedFile);
+      } else {
+        fd.delete("mediaFile");
+      }
+
+      const res = await fetch("/api/magazine/submit", {
+        method: "POST",
+        body: fd,
+      });
+
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        setSubmitError(
+          data.error ||
+            (res.status === 401
+              ? "Please sign in via the Boarder Portal before submitting."
+              : "Could not submit your piece. Please try again.")
+        );
+        return;
+      }
+
       form.reset();
       setSelectedFile(null);
       setSubmitted(true);
@@ -72,6 +84,10 @@ export default function MagazinePage() {
         setSubmitted(false);
         setSubmitOpen(false);
       }, 1800);
+    } catch {
+      setSubmitError("Network error while uploading submission.");
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -299,6 +315,22 @@ export default function MagazinePage() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+                  {submitError && (
+                    <div
+                      role="alert"
+                      className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-xs font-medium text-red-800"
+                    >
+                      {submitError}{" "}
+                      {submitError.toLowerCase().includes("sign in") && (
+                        <Link
+                          href="/portal?redirect=/magazine"
+                          className="font-bold underline"
+                        >
+                          Sign In →
+                        </Link>
+                      )}
+                    </div>
+                  )}
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
                       <label className="block text-xs font-semibold text-ink">
@@ -427,9 +459,13 @@ export default function MagazinePage() {
                   </div>
                   <button
                     type="submit"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-ink px-6 py-3 text-sm font-semibold text-surface transition-colors hover:bg-sage cursor-pointer"
+                    disabled={submitting}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-ink px-6 py-3 text-sm font-semibold text-surface transition-colors hover:bg-sage disabled:opacity-60 cursor-pointer"
                   >
-                    <Send className="h-4 w-4" /> Submit to Editorial Board
+                    <Send className="h-4 w-4" />{" "}
+                    {submitting
+                      ? "Uploading & Submitting..."
+                      : "Submit to Editorial Board"}
                   </button>
                 </form>
               )}

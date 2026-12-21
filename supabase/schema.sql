@@ -40,6 +40,7 @@ create table if not exists event_registrations (
 -- 4. Magazine Submissions
 create table if not exists magazine_submissions (
   id uuid primary key default gen_random_uuid(),
+  owner_roll text not null,
   author_name text not null,
   batch text not null,
   email text,
@@ -48,6 +49,7 @@ create table if not exists magazine_submissions (
   title text not null,
   content text not null,
   media_file_name text,
+  media_storage_ref text,
   status text not null default 'Submitted',
   created_at timestamptz default now()
 );
@@ -71,6 +73,15 @@ create table if not exists room_change_requests (
   created_at timestamptz default now()
 );
 
+-- 7. Resident Profiles
+create table if not exists resident_profiles (
+  roll_number text primary key,
+  phone text not null,
+  emergency_contact text not null,
+  blood_group text not null,
+  updated_at timestamptz default now()
+);
+
 -- Enable Row Level Security
 alter table notices enable row level security;
 alter table maintenance_tickets enable row level security;
@@ -78,6 +89,7 @@ alter table event_registrations enable row level security;
 alter table magazine_submissions enable row level security;
 alter table service_records enable row level security;
 alter table room_change_requests enable row level security;
+alter table resident_profiles enable row level security;
 
 -- Public read access for notices
 create policy "Public can read notices" on notices for select using (true);

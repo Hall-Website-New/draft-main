@@ -80,22 +80,24 @@ export default function GalleryAlbumPage() {
         {/* Images Only Grid */}
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {images.map((imgUrl, idx) => (
-            <motion.div
+            <motion.button
               key={`${album.id}-${idx}`}
+              type="button"
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: idx * 0.06 }}
               onClick={() => setActiveIdx(idx)}
-              className="cursor-pointer overflow-hidden rounded-xl border border-border-warm bg-surface shadow-sm transition-colors hover:border-ochre/70"
+              aria-label={`Open ${album.title} image ${idx + 1}`}
+              className="group block w-full cursor-pointer overflow-hidden rounded-xl border border-border-warm bg-surface text-left shadow-sm transition-colors hover:border-ochre/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
             >
               <div className="aspect-[4/3] overflow-hidden">
                 <img
                   src={imgUrl}
                   alt={`${album.title} ${idx + 1}`}
-                  className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
-            </motion.div>
+            </motion.button>
           ))}
         </div>
       </div>

@@ -96,6 +96,7 @@ export default function PortalPage() {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [loadingSession, setLoadingSession] = useState(true);
   const [emailInput, setEmailInput] = useState("");
+  const [passwordInput, setPasswordInput] = useState("");
   const [tickets, setTickets] = useState<MaintenanceTicket[]>([]);
   const [portalNotices, setPortalNotices] = useState<NoticeItem[]>([]);
   const [digestEnabled, setDigestEnabled] = useState(true);
@@ -116,12 +117,11 @@ export default function PortalPage() {
 
   // Resident profile fields
   const [editingProfile, setEditingProfile] = useState(false);
+  const [savingProfile, setSavingProfile] = useState(false);
   const [profileSaved, setProfileSaved] = useState(false);
-  const [profilePhone, setProfilePhone] = useState("+91 98300 41289");
-  const [profileEmergency, setProfileEmergency] = useState(
-    "+91 94340 88210 (Guardian)"
-  );
-  const [profileBloodGroup, setProfileBloodGroup] = useState("O+");
+  const [profilePhone, setProfilePhone] = useState("");
+  const [profileEmergency, setProfileEmergency] = useState("");
+  const [profileBloodGroup, setProfileBloodGroup] = useState("");
   const [showMessModal, setShowMessModal] = useState(false);
   const [selectedMessDay, setSelectedMessDay] = useState("Mon");
   const [activeNotice, setActiveNotice] = useState<NoticeItem | null>(null);
@@ -135,10 +135,19 @@ export default function PortalPage() {
     return () => window.removeEventListener("keydown", onKey);
   }, [activeNotice]);
 
+  const resetProfileState = () => {
+    setEditingProfile(false);
+    setProfileSaved(false);
+    setProfilePhone("");
+    setProfileEmergency("");
+    setProfileBloodGroup("");
+  };
+
   const loadPortalData = async () => {
-    const [tRes, nRes] = await Promise.all([
+    const [tRes, nRes, pRes] = await Promise.all([
       fetch("/api/tickets"),
       fetch("/api/notices"),
+      fetch("/api/profile"),
     ]);
     if (tRes.ok) {
       const tJson = await tRes.json();
@@ -147,6 +156,14 @@ export default function PortalPage() {
     if (nRes.ok) {
       const nJson = await nRes.json();
       setPortalNotices(nJson.notices || []);
+    }
+    if (pRes.ok) {
+      const pJson = await pRes.json();
+      if (pJson.profile) {
+        setProfilePhone(pJson.profile.phone || "");
+        setProfileEmergency(pJson.profile.emergencyContact || "");
+        setProfileBloodGroup(pJson.profile.bloodGroup || "");
+      }
     }
   };
 
@@ -168,14 +185,15 @@ export default function PortalPage() {
     })();
   }, []);
 
-  const signIn = async (identifier: string, mode?: "resident" | "admin") => {
+  const signIn = async (identifier: string, password: string) => {
     setErrorMsg(null);
     setSubmitting(true);
+    resetProfileState();
     try {
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ identifier, mode }),
+        body: JSON.stringify({ identifier, password }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -184,6 +202,7 @@ export default function PortalPage() {
       }
       setUser(data.user);
       setTicketRoom(data.user.room);
+      setPasswordInput("");
       const params = new URLSearchParams(window.location.search);
       const redirectTo = params.get("redirect");
       if (redirectTo && redirectTo.startsWith("/")) {
@@ -202,6 +221,40 @@ export default function PortalPage() {
     await fetch("/api/auth/logout", { method: "POST" });
     setUser(null);
     setTickets([]);
+    resetProfileState();
+  };
+
+  const handleSaveProfile = async () => {
+    setErrorMsg(null);
+    setSavingProfile(true);
+    try {
+      const res = await fetch("/api/profile", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          phone: profilePhone,
+          emergencyContact: profileEmergency,
+          bloodGroup: profileBloodGroup,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setErrorMsg(data.error || "Could not save profile details.");
+        return;
+      }
+      if (data.profile) {
+        setProfilePhone(data.profile.phone);
+        setProfileEmergency(data.profile.emergencyContact);
+        setProfileBloodGroup(data.profile.bloodGroup);
+      }
+      setEditingProfile(false);
+      setProfileSaved(true);
+      setTimeout(() => setProfileSaved(false), 2200);
+    } catch {
+      setErrorMsg("Network error while saving profile details.");
+    } finally {
+      setSavingProfile(false);
+    }
   };
 
   const handleCreateTicket = async (e: React.FormEvent) => {
@@ -412,7 +465,7 @@ export default function PortalPage() {
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
-                  signIn(emailInput, "resident");
+                  signIn(emailInput, passwordInput);
                 }}
                 className="mt-6 space-y-4"
               >
@@ -436,7 +489,9 @@ export default function PortalPage() {
                   <input
                     required
                     type="password"
-                    defaultValue="••••••••"
+                    value={passwordInput}
+                    onChange={(e) => setPasswordInput(e.target.value)}
+                    placeholder="Enter institute password or portal passcode"
                     className="mt-1 w-full rounded-xl border border-border-warm bg-canvas px-4 py-3 text-sm outline-none focus:border-ochre"
                   />
                 </div>
@@ -446,30 +501,36 @@ export default function PortalPage() {
                   disabled={submitting}
                   className="w-full rounded-xl bg-ink py-3 text-sm font-semibold text-surface transition-colors hover:bg-sage disabled:opacity-60 cursor-pointer"
                 >
-                  {submitting ? "Signing In..." : "Sign In as Resident"}
+                  {submitting ? "Signing In..." : "Sign In"}
                 </button>
               </form>
 
               <div className="mt-6 border-t border-border-warm pt-5">
                 <p className="text-center text-xs text-umber">
-                  Quick Demo Access (Backed by Live API Session)
+                  Prefill Verified Portal ID (Enter passcode above to sign in)
                 </p>
                 <div className="mt-3 grid grid-cols-2 gap-3">
                   <button
                     type="button"
                     disabled={submitting}
-                    onClick={() => signIn("23EC10042", "resident")}
+                    onClick={() => {
+                      setEmailInput("23EC10042");
+                      setErrorMsg(null);
+                    }}
                     className="rounded-xl border border-border-warm bg-canvas px-3 py-2.5 text-xs font-semibold text-ink hover:bg-ceramic-soft cursor-pointer"
                   >
-                    Demo Resident View
+                    Resident ID (23EC10042)
                   </button>
                   <button
                     type="button"
                     disabled={submitting}
-                    onClick={() => signIn("hp.jcb@institute.ac.in", "admin")}
+                    onClick={() => {
+                      setEmailInput("hp.jcb@institute.ac.in");
+                      setErrorMsg(null);
+                    }}
                     className="rounded-xl border border-ochre/40 bg-ceramic-soft px-3 py-2.5 text-xs font-semibold text-ochre-dark hover:bg-ceramic cursor-pointer"
                   >
-                    Demo Council Admin
+                    Council Admin ID
                   </button>
                 </div>
               </div>
@@ -514,20 +575,20 @@ export default function PortalPage() {
                     )}
                     <button
                       type="button"
+                      disabled={savingProfile}
                       onClick={() => {
                         if (editingProfile) {
-                          setEditingProfile(false);
-                          setProfileSaved(true);
-                          setTimeout(() => setProfileSaved(false), 2200);
+                          handleSaveProfile();
                         } else {
                           setEditingProfile(true);
                         }
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#F3D27A]/35 bg-surface/10 px-3.5 py-2 text-xs font-semibold text-[#F3D27A] transition-colors hover:bg-[#F3D27A] hover:text-[#1F1B16] cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#F3D27A]/35 bg-surface/10 px-3.5 py-2 text-xs font-semibold text-[#F3D27A] transition-colors hover:bg-[#F3D27A] hover:text-[#1F1B16] disabled:opacity-60 cursor-pointer"
                     >
                       {editingProfile ? (
                         <>
-                          <Save className="h-3.5 w-3.5" /> Save Details
+                          <Save className="h-3.5 w-3.5" />{" "}
+                          {savingProfile ? "Saving..." : "Save Details"}
                         </>
                       ) : (
                         <>

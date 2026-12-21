@@ -1,42 +1,37 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
   createSessionToken,
-  isCouncilAdminId,
   SESSION_COOKIE_NAME,
+  verifyLoginCredentials,
 } from "@/lib/auth";
 
 export async function POST(req: NextRequest) {
   try {
     const body = (await req.json()) as {
       identifier?: string;
-      mode?: "resident" | "admin";
+      password?: string;
     };
 
     const identifier = (body.identifier || "").trim();
-    if (!identifier) {
+    const password = (body.password || "").trim();
+
+    if (!identifier || !password) {
       return NextResponse.json(
-        { error: "Institute email or roll number is required." },
+        { error: "Institute ID and password/OTP are required." },
         { status: 400 }
       );
     }
 
-    const isAdmin =
-      body.mode === "admin" || isCouncilAdminId(identifier);
-    const roll = identifier.includes("@")
-      ? identifier.split("@")[0].toUpperCase()
-      : identifier.toUpperCase();
+    const verifiedUser = verifyLoginCredentials(identifier, password);
+    if (!verifiedUser) {
+      return NextResponse.json(
+        { error: "Invalid institute credentials or unverified boarder ID." },
+        { status: 401 }
+      );
+    }
 
-    const user = {
-      id: `u-${roll}`,
-      name: isAdmin ? "Council Admin" : `Boarder (${roll})`,
-      rollNumber: roll,
-      room: isAdmin ? "C-212" : "C-214",
-      wing: "East Wing",
-      role: isAdmin ? ("admin" as const) : ("resident" as const),
-    };
-
-    const token = createSessionToken(user);
-    const res = NextResponse.json({ user });
+    const token = createSessionToken(verifiedUser);
+    const res = NextResponse.json({ user: verifiedUser });
     res.cookies.set(SESSION_COOKIE_NAME, token, {
       httpOnly: true,
       sameSite: "lax",
@@ -45,7 +40,13 @@ export async function POST(req: NextRequest) {
       maxAge: 60 * 60 * 24 * 7,
     });
     return res;
-  } catch {
-    return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
+  } catch (err) {
+    const message =
+      err instanceof Error && err.message.includes("AUTH_SECRET")
+        ? "Authentication service is not configured."
+        : "Invalid request body.";
+    const status =
+      err instanceof Error && err.message.includes("AUTH_SECRET") ? 500 : 400;
+    return NextResponse.json({ error: message }, { status });
   }
 }
