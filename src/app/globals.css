@@ -24,13 +24,14 @@
     scroll-behavior: smooth;
     background-color: #F7F3EA;
     color: #1F1B16;
+    overflow-x: clip;
   }
 
   body {
     font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
     background-color: #F7F3EA;
     color: #1F1B16;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   h1, h2, h3, .font-display {

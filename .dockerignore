@@ -1,0 +1,12 @@
+node_modules
+.next
+.git
+.gitignore
+.agents
+.vercel
+.data
+.env*
+!.env.example
+*.tsbuildinfo
+README.md
+Hall Website Proposals.pdf

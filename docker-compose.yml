@@ -1,0 +1,21 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hall-web-portal
+    ports:
+      - "3000:3000"
+    env_file:
+      - path: .env.local
+        required: false
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    volumes:
+      # Persists local JSON database across container restarts
+      - hall_data:/app/.data
+    restart: unless-stopped
+
+volumes:
+  hall_data:

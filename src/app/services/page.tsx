@@ -20,10 +20,39 @@ export default function ServicesPage() {
   const [activeTab, setActiveTab] = useState<ServiceTab>("booking");
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
-  const triggerSuccess = (e: React.FormEvent, message: string) => {
+  const triggerSuccess = async (
+    e: React.FormEvent<HTMLFormElement>,
+    message: string
+  ) => {
     e.preventDefault();
-    setSuccessMsg(message);
-    setTimeout(() => setSuccessMsg(null), 3500);
+    const form = e.currentTarget;
+    const payload: Record<string, string> = {};
+    Array.from(form.elements).forEach((el, idx) => {
+      if (
+        el instanceof HTMLInputElement ||
+        el instanceof HTMLSelectElement ||
+        el instanceof HTMLTextAreaElement
+      ) {
+        if (el.type !== "submit") {
+          payload[el.name || `field_${idx}`] = el.value;
+        }
+      }
+    });
+
+    const res = await fetch("/api/services", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        serviceType: activeTab,
+        payload,
+      }),
+    });
+
+    if (res.ok) {
+      form.reset();
+      setSuccessMsg(message);
+      setTimeout(() => setSuccessMsg(null), 3500);
+    }
   };
 
   return (
@@ -60,7 +89,7 @@ export default function ServicesPage() {
                       setActiveTab(tab.id as ServiceTab);
                       setSuccessMsg(null);
                     }}
-                    className={`inline-flex items-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-semibold transition-all ${
+                    className={`inline-flex cursor-pointer items-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-semibold transition-all ${
                       active
                         ? "bg-ink text-surface shadow-sm"
                         : "border border-border-warm bg-surface text-umber hover:text-ink"
@@ -109,7 +138,10 @@ export default function ServicesPage() {
                       <label className="block text-xs font-semibold text-ink">
                         Select Space
                       </label>
-                      <select className="mt-1 w-full rounded-xl border border-border-warm bg-canvas px-3.5 py-2.5 text-sm outline-none focus:border-ochre">
+                      <select
+                        name="Space"
+                        className="mt-1 w-full rounded-xl border border-border-warm bg-canvas px-3.5 py-2.5 text-sm outline-none focus:border-ochre"
+                      >
                         <option>Main Common Room (Capacity: 80)</option>
                         <option>Interaction Room (Capacity: 25)</option>
                         <option>Music &amp; Dramatics Room</option>
@@ -122,6 +154,7 @@ export default function ServicesPage() {
                       </label>
                       <input
                         required
+                        name="Date"
                         type="date"
                         className="mt-1 w-full rounded-xl border border-border-warm bg-canvas px-3.5 py-2.5 text-sm outline-none focus:border-ochre"
                       />
@@ -132,7 +165,10 @@ export default function ServicesPage() {
                       <label className="block text-xs font-semibold text-ink">
                         Time Slot
                       </label>
-                      <select className="mt-1 w-full rounded-xl border border-border-warm bg-canvas px-3.5 py-2.5 text-sm outline-none focus:border-ochre">
+                      <select
+                        name="Time Slot"
+                        className="mt-1 w-full rounded-xl border border-border-warm bg-canvas px-3.5 py-2.5 text-sm outline-none focus:border-ochre"
+                      >
                         <option>6:00 PM — 8:00 PM</option>
                         <option>8:00 PM — 10:00 PM</option>
                         <option>10:00 PM — 12:00 AM</option>
@@ -144,6 +180,7 @@ export default function ServicesPage() {
                       </label>
                       <input
                         required
+                        name="Roll Number"
                         type="text"
                         placeholder="e.g., 23CS10018"
                         className="mt-1 w-full rounded-xl border border-border-warm bg-canvas px-3.5 py-2.5 text-sm outline-none focus:border-ochre"
@@ -156,6 +193,7 @@ export default function ServicesPage() {
                     </label>
                     <input
                       required
+                      name="Purpose"
                       type="text"
                       placeholder="e.g., Illumination Design Brainstorming"
                       className="mt-1 w-full rounded-xl border border-border-warm bg-canvas px-3.5 py-2.5 text-sm outline-none focus:border-ochre"
@@ -194,6 +232,7 @@ export default function ServicesPage() {
                       </label>
                       <input
                         required
+                        name="Visitor Name"
                         type="text"
                         placeholder="Visitor name"
                         className="mt-1 w-full rounded-xl border border-border-warm bg-canvas px-3.5 py-2.5 text-sm outline-none focus:border-ochre"
@@ -205,6 +244,7 @@ export default function ServicesPage() {
                       </label>
                       <input
                         required
+                        name="Relation / Purpose"
                         type="text"
                         placeholder="Parent / Alumnus / Guest"
                         className="mt-1 w-full rounded-xl border border-border-warm bg-canvas px-3.5 py-2.5 text-sm outline-none focus:border-ochre"
@@ -218,6 +258,7 @@ export default function ServicesPage() {
                       </label>
                       <input
                         required
+                        name="Host Resident & Room"
                         type="text"
                         placeholder="Arjun M. • C-214"
                         className="mt-1 w-full rounded-xl border border-border-warm bg-canvas px-3.5 py-2.5 text-sm outline-none focus:border-ochre"
@@ -229,6 +270,7 @@ export default function ServicesPage() {
                       </label>
                       <input
                         required
+                        name="Arrival Date"
                         type="date"
                         className="mt-1 w-full rounded-xl border border-border-warm bg-canvas px-3.5 py-2.5 text-sm outline-none focus:border-ochre"
                       />
@@ -267,6 +309,7 @@ export default function ServicesPage() {
                       </label>
                       <input
                         required
+                        name="Roll & Room"
                         type="text"
                         placeholder="23EC10042 • C-214"
                         className="mt-1 w-full rounded-xl border border-border-warm bg-canvas px-3.5 py-2.5 text-sm outline-none focus:border-ochre"
@@ -278,6 +321,7 @@ export default function ServicesPage() {
                       </label>
                       <input
                         required
+                        name="Destination"
                         type="text"
                         placeholder="City / Home"
                         className="mt-1 w-full rounded-xl border border-border-warm bg-canvas px-3.5 py-2.5 text-sm outline-none focus:border-ochre"
@@ -291,6 +335,7 @@ export default function ServicesPage() {
                       </label>
                       <input
                         required
+                        name="Departure Date"
                         type="date"
                         className="mt-1 w-full rounded-xl border border-border-warm bg-canvas px-3.5 py-2.5 text-sm outline-none focus:border-ochre"
                       />
@@ -301,6 +346,7 @@ export default function ServicesPage() {
                       </label>
                       <input
                         required
+                        name="Return Date"
                         type="date"
                         className="mt-1 w-full rounded-xl border border-border-warm bg-canvas px-3.5 py-2.5 text-sm outline-none focus:border-ochre"
                       />
@@ -336,7 +382,10 @@ export default function ServicesPage() {
                     <label className="block text-xs font-semibold text-ink">
                       Category
                     </label>
-                    <select className="mt-1 w-full rounded-xl border border-border-warm bg-canvas px-3.5 py-2.5 text-sm outline-none focus:border-ochre">
+                    <select
+                      name="Category"
+                      className="mt-1 w-full rounded-xl border border-border-warm bg-canvas px-3.5 py-2.5 text-sm outline-none focus:border-ochre"
+                    >
                       <option>Mess &amp; Dining</option>
                       <option>Cleanliness &amp; Housekeeping</option>
                       <option>Sports &amp; Gym</option>
@@ -350,6 +399,7 @@ export default function ServicesPage() {
                     </label>
                     <textarea
                       required
+                      name="Feedback"
                       rows={4}
                       placeholder="Write your suggestion..."
                       className="mt-1 w-full rounded-xl border border-border-warm bg-canvas px-3.5 py-2.5 text-sm outline-none focus:border-ochre"

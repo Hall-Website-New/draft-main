@@ -9,6 +9,13 @@ export const hallConfig = {
   magazineName: "The Crescograph",
 };
 
+export interface NoticeAttachment {
+  name: string;
+  type: "PDF" | "Image" | "Document";
+  size: string;
+  url?: string;
+}
+
 export interface NoticeItem {
   id: string;
   title: string;
@@ -16,6 +23,8 @@ export interface NoticeItem {
   category: "Urgent" | "General" | "Mess" | "Maintenance" | "Events";
   summary: string;
   pinned?: boolean;
+  isNew?: boolean;
+  attachments?: NoticeAttachment[];
 }
 
 export interface EventItem {
@@ -101,6 +110,7 @@ export interface GalleryPhoto {
   year: string;
   photographer: string;
   image: string;
+  albumImages: string[];
   aspect: "tall" | "wide" | "square";
 }
 
@@ -122,6 +132,20 @@ export const notices: NoticeItem[] = [
     summary:
       "All wing representatives are requested to assemble at the Main Quadrangle at 5:30 PM for diya grid layout and bamboo structure safety briefing.",
     pinned: true,
+    isNew: true,
+    attachments: [
+      {
+        name: "Illumination-Block-Assignments.pdf",
+        type: "PDF",
+        size: "420 KB",
+      },
+      {
+        name: "Quadrangle-Diya-Grid-Layout.png",
+        type: "Image",
+        size: "1.1 MB",
+        url: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=80",
+      },
+    ],
   },
   {
     id: "n2",
@@ -131,6 +155,14 @@ export const notices: NoticeItem[] = [
     summary:
       "Guest coupons for Saturday's Gala Winter Dinner can be booked via the Resident Services portal until Friday 6:00 PM.",
     pinned: true,
+    isNew: true,
+    attachments: [
+      {
+        name: "Winter-Gala-Special-Menu.pdf",
+        type: "PDF",
+        size: "285 KB",
+      },
+    ],
   },
   {
     id: "n3",
@@ -354,111 +386,242 @@ export const magazineData: MagazinePiece[] = [
     content:
       "A five-frame visual diary documenting the quiet focus of dancers and stage crew before the curtains rose.",
   },
+  {
+    id: "m6",
+    title: "Letters from the Old Wing",
+    author: "Subhamoy Sen",
+    batch: "Alumnus '20",
+    type: "Article",
+    edition: "Vol. 12 • 2024–25",
+    readTime: "4 min read",
+    coverImage:
+      "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=900&q=80",
+    excerpt:
+      "How handwritten wing notice boards evolved into our digital community archive.",
+    content:
+      "Every corridor once had a corkboard pinned with handwritten tournament brackets, mess menus, and midnight poetry. Preserving those voices digitally keeps the same spirit alive for incoming batches.",
+  },
+  {
+    id: "m7",
+    title: "Midnight Courtyard Sketches",
+    author: "Ananya Verma",
+    batch: "4th Year, Architecture",
+    type: "Artwork",
+    edition: "Vol. 11 • 2023–24",
+    readTime: "Visual Feature",
+    coverImage:
+      "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&q=80",
+    excerpt:
+      "Pen-and-wash studies of the hall arches during winter exam season.",
+    content:
+      "Drawn between 1 AM and 3 AM from the second-floor colonnade, capturing warm study-lamp reflections across the sandstone courtyard.",
+  },
 ];
 
 export const pastMagazineEditions = [
-  { volume: "Vol. 14", year: "2026–27", theme: "Resonance & Roots", pages: 68 },
-  { volume: "Vol. 13", year: "2025–26", theme: "The Wireless Century", pages: 64 },
-  { volume: "Vol. 12", year: "2024–25", theme: "Brick, Rain & Brotherhood", pages: 58 },
-  { volume: "Vol. 11", year: "2023–24", theme: "Signals from the Quad", pages: 52 },
+  {
+    volume: "Vol. 14",
+    year: "2026–27",
+    theme: "Resonance & Roots",
+    pages: 68,
+    coverImage:
+      "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    volume: "Vol. 13",
+    year: "2025–26",
+    theme: "The Wireless Century",
+    pages: 64,
+    coverImage:
+      "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    volume: "Vol. 12",
+    year: "2024–25",
+    theme: "Brick, Rain & Brotherhood",
+    pages: 58,
+    coverImage:
+      "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    volume: "Vol. 11",
+    year: "2023–24",
+    theme: "Signals from the Quad",
+    pages: 52,
+    coverImage:
+      "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&q=80",
+  },
 ];
 
 export const officialsData: OfficialMember[] = [
   {
     id: "o1",
-    name: "Prof. Subhashis Roy",
+    name: "Prof. Warden (Main)",
     role: "Warden",
     group: "Hall Official",
     email: "warden.jcb@institute.ac.in",
     phone: "+91 3222 281 401",
-    room: "Warden's Office, Ground Floor",
+    room: "Warden's Office",
     image:
       "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
-    bio: "Professor of Electrical Engineering overseeing hall governance, resident welfare, and academic mentorship.",
+    bio: "Main Warden overseeing hall governance, administration, and academic mentorship.",
   },
   {
     id: "o2",
-    name: "Dr. Meenakshi Iyer",
-    role: "Assistant Warden (Mess & Welfare)",
+    name: "Dr. Assistant Warden (Mess)",
+    role: "Assistant Warden (Mess)",
     group: "Hall Official",
-    email: "asst.warden1.jcb@institute.ac.in",
+    email: "aw.mess.jcb@institute.ac.in",
     phone: "+91 3222 281 402",
-    room: "Admin Block A-102",
+    room: "Admin Block",
     image:
       "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
-    bio: "Coordinates mess quality audits, hygiene standards, and resident grievance redressal.",
+    bio: "Oversees mess operations, food quality audits, and dining hygiene standards.",
   },
   {
     id: "o3",
-    name: "Mr. Debashis Mondal",
-    role: "Hall Supervisor",
+    name: "Dr. Assistant Warden (Maintenance)",
+    role: "Assistant Warden (Maintenance)",
     group: "Hall Official",
-    email: "supervisor.jcb@institute.ac.in",
-    phone: "+91 3222 281 400",
-    room: "Hall Office",
+    email: "aw.maint.jcb@institute.ac.in",
+    phone: "+91 3222 281 403",
+    room: "Admin Block",
     image:
       "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80",
-    bio: "Manages daily hall operations, room allocations, guest registers, and maintenance staff.",
+    bio: "Coordinates hall infrastructure upkeep, electrical, plumbing, and civil maintenance.",
+  },
+  {
+    id: "o4",
+    name: "Dr. Assistant Warden (Welfare)",
+    role: "Assistant Warden (Welfare)",
+    group: "Hall Official",
+    email: "aw.welfare.jcb@institute.ac.in",
+    phone: "+91 3222 281 404",
+    room: "Admin Block",
+    image:
+      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80",
+    bio: "Supports resident student welfare, counselling coordination, and grievance redressal.",
   },
   {
     id: "c1",
-    name: "Rohan Sharma",
+    name: "Dasari Kuladeep",
     role: "Hall President",
     group: "Hall Council",
     email: "hp.jcb@institute.ac.in",
-    phone: "+91 98765 11220",
-    room: "C-212",
+    phone: "Contact TBA",
     image:
       "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=400&q=80",
-    bio: "Final-year Dual Degree student leading the Hall Council and representing JCB Hall at the Senate.",
+    bio: "Leads the elected Hall Council and represents residents in institute governance.",
   },
   {
     id: "c2",
-    name: "Aditya Narayan",
-    role: "General Secretary (Social & Cultural)",
+    name: "Pratyush Dash",
+    role: "Second Senate Member",
     group: "Hall Council",
-    email: "gsec.socult.jcb@institute.ac.in",
-    phone: "+91 98765 22331",
-    room: "B-304",
+    email: "ssm.jcb@institute.ac.in",
+    phone: "Contact TBA",
     image:
-      "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80",
-    bio: "Leads Illumination, cultural clubs, dramatics, music, and annual hall magazine coordination.",
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
+    bio: "Represents hall boarders at the Students' Senate and policy committees.",
   },
   {
     id: "c3",
-    name: "Vikramaditya Rao",
-    role: "General Secretary (Sports & Games)",
+    name: "Ankit Mahabir Tripathy",
+    role: "G. Sec. Maintenance",
     group: "Hall Council",
-    email: "gsec.sports.jcb@institute.ac.in",
-    phone: "+91 98765 33442",
-    room: "A-118",
+    email: "gsec.maint1.jcb@institute.ac.in",
+    phone: "Contact TBA",
     image:
-      "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&w=400&q=80",
-    bio: "Coordinates GC sports contingents, gym equipment upgrades, and inter-wing tournaments.",
+      "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80",
+    bio: "Oversees hall maintenance requests, wing repairs, and utility upkeep.",
   },
   {
     id: "c4",
-    name: "Tushar Kanti Das",
-    role: "General Secretary (Technology)",
+    name: "Raghav Vijay Kejriwal",
+    role: "G. Sec. Maintenance",
     group: "Hall Council",
-    email: "gsec.tech.jcb@institute.ac.in",
-    phone: "+91 98765 44553",
-    room: "D-209",
+    email: "gsec.maint2.jcb@institute.ac.in",
+    phone: "Contact TBA",
     image:
-      "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=400&q=80",
-    bio: "Heads Open IIT & Tech GC teams, hall maker bay, and the JCB Digital Portal initiative.",
+      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80",
+    bio: "Co-leads hall infrastructure maintenance, cleanliness, and repair tracking.",
   },
   {
     id: "c5",
-    name: "Saurabh Mishra",
-    role: "Secretary (Maintenance & Mess)",
+    name: "Dikshant",
+    role: "G. Sec. Mess",
     group: "Hall Council",
-    email: "sec.maint.jcb@institute.ac.in",
-    phone: "+91 98765 55664",
-    room: "B-108",
+    email: "gsec.mess.jcb@institute.ac.in",
+    phone: "Contact TBA",
+    image:
+      "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&w=400&q=80",
+    bio: "Manages mess menu planning, catering quality, and special dinners.",
+  },
+  {
+    id: "c6",
+    name: "Nilay Aditya Khemka",
+    role: "G. Sec. Sports & Games",
+    group: "Hall Council",
+    email: "gsec.sports1.jcb@institute.ac.in",
+    phone: "Contact TBA",
+    image:
+      "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=400&q=80",
+    bio: "Coordinates Inter-Hall GC sports contingents and hall athletic facilities.",
+  },
+  {
+    id: "c7",
+    name: "Kiran Lakkam",
+    role: "G. Sec. Sports & Games",
+    group: "Hall Council",
+    email: "gsec.sports2.jcb@institute.ac.in",
+    phone: "Contact TBA",
     image:
       "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
-    bio: "Oversees complaint resolution SLA, water/electrical upkeep, and weekly mess menu reviews.",
+    bio: "Co-leads hall sports tournaments, gym upkeep, and GC team training.",
+  },
+  {
+    id: "c8",
+    name: "Subhrajit Ghosh",
+    role: "G. Sec. Technology",
+    group: "Hall Council",
+    email: "gsec.tech.jcb@institute.ac.in",
+    phone: "Contact TBA",
+    image:
+      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80",
+    bio: "Heads Open IIT & Tech GC teams, maker initiatives, and the hall digital portal.",
+  },
+  {
+    id: "c9",
+    name: "Om Shashi Ranjan",
+    role: "G. Sec. Social & Cultural",
+    group: "Hall Council",
+    email: "gsec.socult.jcb@institute.ac.in",
+    phone: "Contact TBA",
+    image:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
+    bio: "Leads Illumination, cultural clubs, dramatics, music, and the hall magazine.",
+  },
+  {
+    id: "c10",
+    name: "Vurimalla Navaneeth",
+    role: "G. Sec. Alumni Affairs",
+    group: "Hall Council",
+    email: "gsec.alumni.jcb@institute.ac.in",
+    phone: "Contact TBA",
+    image:
+      "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80",
+    bio: "Connects current boarders with alumni mentors, talks, and hall legacy initiatives.",
+  },
+  {
+    id: "c11",
+    name: "Arpan Roy",
+    role: "G. Sec. Welfare",
+    group: "Hall Council",
+    email: "gsec.welfare.jcb@institute.ac.in",
+    phone: "Contact TBA",
+    image:
+      "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=400&q=80",
+    bio: "Focuses on boarder wellbeing, medical support, and freshers' orientation.",
   },
 ];
 
@@ -597,6 +760,14 @@ export const galleryData: GalleryPhoto[] = [
     photographer: "Karanveer Singh",
     image:
       "https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=1000&q=80",
+    albumImages: [
+      "https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1519750783826-e2420f4d687f?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=1000&q=80",
+    ],
     aspect: "wide",
   },
   {
@@ -607,6 +778,12 @@ export const galleryData: GalleryPhoto[] = [
     photographer: "Aryan Bose",
     image:
       "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80",
+    albumImages: [
+      "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=80",
+    ],
     aspect: "tall",
   },
   {
@@ -617,6 +794,13 @@ export const galleryData: GalleryPhoto[] = [
     photographer: "Nikhil R.",
     image:
       "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=900&q=80",
+    albumImages: [
+      "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1526676037777-05a232554f77?auto=format&fit=crop&w=1000&q=80",
+    ],
     aspect: "square",
   },
   {
@@ -627,6 +811,12 @@ export const galleryData: GalleryPhoto[] = [
     photographer: "Devansh Verma",
     image:
       "https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=1000&q=80",
+    albumImages: [
+      "https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=1000&q=80",
+    ],
     aspect: "wide",
   },
   {
@@ -637,6 +827,12 @@ export const galleryData: GalleryPhoto[] = [
     photographer: "Hall Media Cell",
     image:
       "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80",
+    albumImages: [
+      "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=80",
+    ],
     aspect: "square",
   },
   {
@@ -647,6 +843,12 @@ export const galleryData: GalleryPhoto[] = [
     photographer: "Pranav D.",
     image:
       "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=900&q=80",
+    albumImages: [
+      "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=80",
+    ],
     aspect: "tall",
   },
   {
@@ -657,6 +859,12 @@ export const galleryData: GalleryPhoto[] = [
     photographer: "Karanveer Singh",
     image:
       "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80",
+    albumImages: [
+      "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1000&q=80",
+    ],
     aspect: "square",
   },
   {
@@ -667,6 +875,12 @@ export const galleryData: GalleryPhoto[] = [
     photographer: "S. Mukherjee",
     image:
       "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1000&q=80",
+    albumImages: [
+      "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1000&q=80",
+    ],
     aspect: "wide",
   },
   {
@@ -677,6 +891,12 @@ export const galleryData: GalleryPhoto[] = [
     photographer: "Hall Media Cell",
     image:
       "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80",
+    albumImages: [
+      "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=1000&q=80",
+    ],
     aspect: "square",
   },
 ];

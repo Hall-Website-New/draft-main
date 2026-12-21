@@ -4,7 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Trophy, Award, Medal } from "lucide-react";
 import { achievementsData } from "@/data/hallData";
-import { PageHeader, AnimatedCounter, FadeIn, TiltCard3D } from "@/components/MotionPrimitives";
+import { PageHeader, AnimatedCounter, FadeIn } from "@/components/MotionPrimitives";
 import { SectionBackdrop } from "@/components/SectionBackdrop";
 
 const achievementCategories = [
@@ -66,7 +66,7 @@ export default function AchievementsPage() {
             <button
               key={cat}
               onClick={() => setSelected(cat)}
-              className={`rounded-full px-4 py-2 text-sm font-medium transition-all ${
+              className={`cursor-pointer rounded-full px-4 py-2 text-sm font-medium transition-all ${
                 selected === cat
                   ? "bg-ink text-surface shadow-xs"
                   : "border border-border-warm bg-surface text-umber hover:text-ink"
@@ -93,7 +93,6 @@ export default function AchievementsPage() {
                 transition={{ duration: 0.3 }}
                 className="h-full"
               >
-                <TiltCard3D intensity={8}>
                 <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-border-warm bg-surface transition-all duration-300 hover:border-ochre/60 hover:bg-ceramic-soft/65 hover:shadow-xl">
                 <div className="relative h-44 overflow-hidden">
                   <img
@@ -141,7 +140,6 @@ export default function AchievementsPage() {
                   </p>
                 </div>
                 </div>
-                </TiltCard3D>
               </motion.div>
             ))}
           </AnimatePresence>

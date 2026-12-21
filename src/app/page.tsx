@@ -11,14 +11,10 @@ import {
 } from "framer-motion";
 import {
   ArrowRight,
-  Bell,
-  Calendar,
   Trophy,
+  Award,
+  Medal,
   Users,
-  BookOpen,
-  Image as ImageIcon,
-  Wrench,
-  PhoneCall,
   Quote,
   ChevronLeft,
   ChevronRight,
@@ -29,18 +25,14 @@ import {
 } from "lucide-react";
 import {
   hallConfig,
-  notices,
   achievementsData,
   officialsData,
   testimonials,
-  emergencyContacts,
 } from "@/data/hallData";
 import {
   FadeIn,
   StaggerGrid,
   StaggerItem,
-  AnimatedCounter,
-  TiltCard3D,
   MagneticButton,
 } from "@/components/MotionPrimitives";
 import { Showcase3DCarousel } from "@/components/Showcase3DCarousel";
@@ -89,25 +81,6 @@ export default function HomePage() {
 
   return (
     <div className="overflow-hidden">
-      {/* Urgent Announcement Marquee */}
-      <div className="border-b border-ochre/25 bg-ceramic-soft py-2.5 text-xs font-medium text-ink">
-        <div className="animate-marquee flex items-center gap-10">
-          {[...notices, ...notices].map((n, idx) => (
-            <Link
-              key={`${n.id}-${idx}`}
-              href="#notices"
-              className="inline-flex items-center gap-2 whitespace-nowrap hover:text-ochre-dark transition-colors"
-            >
-              <span className="rounded-full bg-ochre px-2 py-0.5 text-[10px] font-bold uppercase text-surface">
-                {n.category}
-              </span>
-              <span>{n.title}</span>
-              <span className="text-umber">• {n.date}</span>
-            </Link>
-          ))}
-        </div>
-      </div>
-
       {/* FULL-BLEED HALL BACKGROUND IMAGE HERO */}
       <section
         ref={heroRef}
@@ -147,7 +120,7 @@ export default function HomePage() {
               initial={{ opacity: 0, y: 34, rotateX: 8 }}
               animate={{ opacity: 1, y: 0, rotateX: 0 }}
               transition={{ duration: 0.75, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 font-serif text-4xl font-bold leading-[1.06] tracking-tight text-ink sm:text-6xl lg:text-7xl"
+              className="mt-6 font-serif text-3xl font-bold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-7xl"
             >
               Where Heritage Meets{" "}
               <span className="relative inline-block">
@@ -196,32 +169,6 @@ export default function HomePage() {
                 </Link>
               </MagneticButton>
             </motion.div>
-
-            {/* Floating Glassmorphic Stat Pills */}
-            <motion.div
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.6 }}
-              className="mt-12 flex flex-wrap gap-4"
-            >
-              {[
-                { num: 450, suffix: "+", label: "Active Boarders" },
-                { num: 28, suffix: "+", label: "GC & Open IIT Cups" },
-                { num: 12, suffix: "k", label: "Illumination Diyas" },
-              ].map((stat) => (
-                <div
-                  key={stat.label}
-                  className="rounded-2xl border border-border-warm/80 bg-surface/85 px-5 py-3 backdrop-blur-md elevation-1 transition-colors duration-300 hover:border-ochre/55 hover:bg-ceramic-soft/90"
-                >
-                  <p className="font-serif text-2xl font-bold text-ink">
-                    <AnimatedCounter value={stat.num} suffix={stat.suffix} />
-                  </p>
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-umber">
-                    {stat.label}
-                  </p>
-                </div>
-              ))}
-            </motion.div>
           </div>
         </div>
       </section>
@@ -248,54 +195,31 @@ export default function HomePage() {
         </motion.div>
       </section>
 
-      {/* 3D COVERFLOW PERSPECTIVE CAROUSEL (Ceramic Aurora + Sine Waves) */}
-      <section className="relative overflow-hidden bg-ceramic-aurora py-16">
+      {/* HERITAGE CARD + FULL-SPACE PILLAR DECK (Merged Section) */}
+      <section className="relative overflow-hidden border-b border-border-warm bg-ceramic-aurora py-16">
         <SectionBackdrop variant="aurora-waves" />
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FadeIn>
-            <div className="flex flex-col items-center text-center">
-              <span className="rounded-full border border-ochre/30 bg-ceramic-soft px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-ochre-dark">
-                3D Spatial Carousel
-              </span>
-              <h2 className="mt-3 font-serif text-3xl font-bold text-ink sm:text-4xl">
-                Upcoming Events &amp; Hall Moments
-              </h2>
-              <p className="mt-2 max-w-xl text-sm text-umber">
-                Click any side card in 3D space or use the controls to rotate
-                the spotlight deck.
-              </p>
-            </div>
-          </FadeIn>
-
-          <Showcase3DCarousel />
-        </div>
-      </section>
-
-      {/* ASYMMETRIC 3D BENTO GRID (Topographic Contours + Warm Diagonal Weave) */}
-      <section className="relative overflow-hidden border-y border-border-warm bg-subtle/50 bg-diagonal-weave py-16">
-        <SectionBackdrop variant="topography" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeIn>
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-widest text-ochre-dark">
-                  Spatial Portal Hub
+                  Life &amp; Legacy
                 </p>
                 <h2 className="mt-1 font-serif text-2xl font-bold text-ink sm:text-3xl">
                   Everything Inside {hallConfig.shortName}
                 </h2>
               </div>
               <p className="text-xs text-umber">
-                Hover tiles for 3D depth • Click Heritage Tile to flip 180°
+                Click the Heritage card to flip • Click the showcase card to cycle
               </p>
             </div>
           </FadeIn>
 
-          <div className="mt-8 grid gap-5 lg:grid-cols-12 lg:items-stretch">
-            {/* 3D 180° Flip Heritage Card */}
+          <div className="mt-8 grid gap-6 lg:grid-cols-12 lg:items-stretch">
+            {/* Left: 180° Flip Heritage Card */}
             <FadeIn className="lg:col-span-4">
               <div
-                className="h-full min-h-[340px] cursor-pointer"
+                className="h-full min-h-[380px] cursor-pointer"
                 style={{ perspective: 1200 }}
                 onClick={() => setFlippedCard((f) => !f)}
               >
@@ -303,7 +227,7 @@ export default function HomePage() {
                   animate={{ rotateY: flippedCard ? 180 : 0 }}
                   transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
                   style={{ transformStyle: "preserve-3d" }}
-                  className="relative h-full min-h-[340px] w-full"
+                  className="relative h-full min-h-[380px] w-full"
                 >
                   <div
                     style={{ backfaceVisibility: "hidden" }}
@@ -311,7 +235,7 @@ export default function HomePage() {
                   >
                     <div>
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1 text-[11px] font-bold text-ceramic">
-                        <Sparkles className="h-3 w-3" /> 3D Heritage Card
+                        <Sparkles className="h-3 w-3" /> Heritage Card
                       </span>
                       <h3 className="mt-4 font-serif text-2xl font-bold text-ink">
                         Acharya J.C. Bose Legacy
@@ -365,224 +289,37 @@ export default function HomePage() {
               </div>
             </FadeIn>
 
-            <StaggerGrid className="grid gap-5 sm:grid-cols-6 lg:col-span-8">
-              {[
-                {
-                  href: "/events",
-                  icon: Calendar,
-                  title: "Events & Clubs",
-                  desc: "Illumination, Sports, Tech Hackathons, Registrations & Live Results.",
-                  tone: "bg-ceramic-soft text-ochre-dark",
-                  hoverTone: "hover:bg-ceramic-soft/75 hover:border-ochre/60",
-                  span: "sm:col-span-3",
-                },
-                {
-                  href: "/magazine",
-                  icon: BookOpen,
-                  title: `${hallConfig.magazineName} Magazine`,
-                  desc: "Read resident & alumni articles, poems, artwork, and past editions.",
-                  tone: "bg-sage-soft text-sage",
-                  hoverTone: "hover:bg-sage-soft/55 hover:border-sage/45",
-                  span: "sm:col-span-3",
-                },
-                {
-                  href: "/gallery",
-                  icon: ImageIcon,
-                  title: "Visual Archive",
-                  desc: "Illumination, GC moments & campus memories.",
-                  tone: "bg-ceramic-soft text-ochre-dark",
-                  hoverTone: "hover:bg-ceramic-soft/75 hover:border-ochre/60",
-                  span: "sm:col-span-2",
-                },
-                {
-                  href: "/services",
-                  icon: Wrench,
-                  title: "Resident Services",
-                  desc: "Room booking, guest register & leave log.",
-                  tone: "bg-sage-soft text-sage",
-                  hoverTone: "hover:bg-sage-soft/55 hover:border-sage/45",
-                  span: "sm:col-span-2",
-                },
-                {
-                  href: "/portal",
-                  icon: ShieldCheck,
-                  title: "Boarder Portal",
-                  desc: "Complaints, room info & Council Admin.",
-                  tone: "bg-ceramic text-ink",
-                  hoverTone: "hover:bg-ceramic-soft/85 hover:border-ochre/60",
-                  span: "sm:col-span-2",
-                },
-              ].map((item) => (
-                <StaggerItem key={item.href} className={`${item.span} h-full`}>
-                  <TiltCard3D intensity={10}>
-                    <Link
-                      href={item.href}
-                      className={`elevation-2 group flex h-full min-h-[175px] flex-col justify-between rounded-3xl border border-border-warm bg-surface p-6 transition-all duration-300 ${item.hoverTone}`}
-                    >
-                      <div>
-                        <div
-                          className={`inline-flex h-11 w-11 items-center justify-center rounded-xl ${item.tone}`}
-                        >
-                          <item.icon className="h-5 w-5" />
-                        </div>
-                        <h3 className="mt-4 font-serif text-lg font-bold text-ink group-hover:text-ochre-dark transition-colors">
-                          {item.title}
-                        </h3>
-                        <p className="mt-1.5 text-sm text-umber">
-                          {item.desc}
-                        </p>
-                      </div>
-                      <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-ochre-dark">
-                        Explore{" "}
-                        <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                      </span>
-                    </Link>
-                  </TiltCard3D>
-                </StaggerItem>
-              ))}
-            </StaggerGrid>
+            {/* Right: Full-Space Pillar Card Stack */}
+            <FadeIn delay={0.1} className="lg:col-span-8">
+              <HallCube3D />
+            </FadeIn>
           </div>
         </div>
       </section>
 
-      {/* INTERACTIVE 3D HALL TOUR (Rotating Orbital Rings) */}
-      <section className="relative overflow-hidden bg-arch-grid py-16">
-        <SectionBackdrop variant="orbital-rings" />
+      {/* 3D COVERFLOW PERSPECTIVE CAROUSEL (Topographic Contours + Warm Diagonal Weave) */}
+      <section className="relative overflow-hidden bg-subtle/50 bg-diagonal-weave py-16">
+        <SectionBackdrop variant="topography" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeIn>
-            <HallCube3D />
+            <div className="flex flex-col items-center text-center">
+              <span className="rounded-full border border-ochre/30 bg-ceramic-soft px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-ochre-dark">
+                Hall Spotlight
+              </span>
+              <h2 className="mt-3 font-serif text-3xl font-bold text-ink sm:text-4xl">
+                Upcoming Events &amp; Hall Moments
+              </h2>
+              <p className="mt-2 max-w-xl text-sm text-umber">
+                Highlights from our upcoming festivals, competitions, and campus life.
+              </p>
+            </div>
           </FadeIn>
+
+          <Showcase3DCarousel />
         </div>
       </section>
 
-      {/* ANNOUNCEMENTS & MAINTENANCE / EMERGENCY (Dot Matrix Lattice) */}
-      <section
-        id="notices"
-        className="relative overflow-hidden border-t border-border-warm bg-canvas py-16"
-      >
-        <SectionBackdrop variant="dot-lattice" />
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-8">
-            <FadeIn>
-              <div className="flex items-center justify-between">
-                <div>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-ochre-dark">
-                    <Bell className="h-3.5 w-3.5" /> Notice Board
-                  </span>
-                  <h2 className="mt-1 font-serif text-2xl font-bold text-ink sm:text-3xl">
-                    Announcements &amp; Important Notices
-                  </h2>
-                </div>
-                <Link
-                  href="/portal"
-                  className="text-sm font-semibold text-ochre-dark hover:underline"
-                >
-                  Council Admin →
-                </Link>
-              </div>
-            </FadeIn>
-
-            <StaggerGrid className="mt-6 space-y-3.5">
-              {notices.map((notice) => (
-                <StaggerItem key={notice.id}>
-                  <div className="elevation-1 rounded-2xl border border-border-warm bg-surface p-5 transition-colors duration-300 hover:border-ochre/55 hover:bg-ceramic-soft/55">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span
-                        className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                          notice.category === "Urgent"
-                            ? "bg-ochre text-surface"
-                            : notice.category === "Maintenance"
-                            ? "bg-sage-soft text-sage"
-                            : "bg-ceramic-soft text-ochre-dark"
-                        }`}
-                      >
-                        {notice.category}
-                      </span>
-                      <span className="text-xs font-medium text-umber">
-                        {notice.date}
-                      </span>
-                    </div>
-                    <h3 className="mt-2.5 font-serif text-lg font-bold text-ink">
-                      {notice.title}
-                    </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-umber">
-                      {notice.summary}
-                    </p>
-                  </div>
-                </StaggerItem>
-              ))}
-            </StaggerGrid>
-          </div>
-
-          <div className="space-y-6 lg:col-span-4">
-            <FadeIn delay={0.1}>
-              <TiltCard3D intensity={7}>
-                <div className="elevation-2 rounded-3xl border border-ochre/30 bg-ceramic-soft/70 p-6 transition-colors duration-300 hover:border-ochre/60 hover:bg-ceramic-soft">
-                  <div className="flex items-center gap-2.5">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-ceramic text-ink">
-                      <Wrench className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <h3 className="font-serif text-lg font-bold text-ink">
-                        Maintenance Services
-                      </h3>
-                      <p className="text-xs text-umber">
-                        Electrical • Plumbing • Carpentry
-                      </p>
-                    </div>
-                  </div>
-                  <p className="mt-4 text-sm leading-relaxed text-umber">
-                    Facing an issue in your room or wing? Log a ticket in
-                    seconds and track real-time resolution status.
-                  </p>
-                  <Link
-                    href="/portal"
-                    className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-sage"
-                  >
-                    Raise Maintenance Ticket <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </div>
-              </TiltCard3D>
-            </FadeIn>
-
-            <FadeIn delay={0.2}>
-              <div className="elevation-1 rounded-3xl border border-border-warm bg-surface p-6 transition-colors duration-300 hover:border-sage/40 hover:bg-sage-soft/30">
-                <div className="flex items-center gap-2 text-sage">
-                  <PhoneCall className="h-4 w-4" />
-                  <h3 className="font-serif text-lg font-bold text-ink">
-                    Emergency Contacts
-                  </h3>
-                </div>
-                <ul className="mt-4 space-y-3">
-                  {emergencyContacts.map((c) => (
-                    <li
-                      key={c.label}
-                      className="flex items-center justify-between border-b border-border-warm/70 pb-2.5 last:border-none last:pb-0"
-                    >
-                      <div>
-                        <p className="text-xs font-semibold text-ink">
-                          {c.label}
-                        </p>
-                        <p className="text-[11px] text-umber">{c.tag}</p>
-                      </div>
-                      <a
-                        href={`tel:${c.number.replace(/\s+/g, "")}`}
-                        className="rounded-lg bg-canvas px-2.5 py-1 text-xs font-semibold text-ochre-dark hover:bg-ceramic-soft"
-                      >
-                        {c.number}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </FadeIn>
-          </div>
-        </div>
-        </div>
-      </section>
-
-      {/* HALL ACHIEVEMENTS (Animated Sunburst + Black-Gold Hover Cards) */}
+      {/* HALL ACHIEVEMENTS (Animated Sunburst + Hover Cards) */}
       <section className="relative overflow-hidden border-y border-border-warm bg-subtle/60 py-16">
         <SectionBackdrop variant="sunburst-rays" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -608,27 +345,55 @@ export default function HomePage() {
           <StaggerGrid className="mt-8 grid gap-6 md:grid-cols-3">
             {featuredAchievements.map((ach) => (
               <StaggerItem key={ach.id}>
-                <TiltCard3D intensity={8}>
-                  <div className="elevation-2 flex h-full flex-col justify-between rounded-3xl border border-border-warm bg-surface p-6 transition-colors duration-300 hover:border-ochre/60 hover:bg-ceramic-soft/65">
-                    <div>
-                      <div className="flex items-center justify-between">
-                        <span className="rounded-full bg-ceramic-soft px-3 py-1 text-xs font-semibold text-ochre-dark">
-                          {ach.category}
+                  <div className="elevation-2 flex h-full flex-col overflow-hidden rounded-3xl border border-border-warm bg-surface transition-all duration-300 hover:border-ochre/60 hover:bg-ceramic-soft/65 hover:shadow-xl">
+                    <div className="relative h-44 overflow-hidden">
+                      <img
+                        src={ach.image}
+                        alt={ach.title}
+                        className="h-full w-full object-cover"
+                      />
+                      <span className="absolute top-3 left-3 rounded-full bg-surface/90 px-3 py-1 text-xs font-semibold text-ink">
+                        {ach.category}
+                      </span>
+                      {ach.medal && (
+                        <span
+                          className={`absolute top-3 right-3 inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold ${
+                            ach.medal === "Gold"
+                              ? "bg-ceramic text-ink"
+                              : ach.medal === "Silver"
+                              ? "bg-subtle text-ink"
+                              : "bg-sage text-surface"
+                          }`}
+                        >
+                          {ach.medal === "Gold" ? (
+                            <Trophy className="h-3.5 w-3.5" />
+                          ) : ach.medal === "Silver" ? (
+                            <Medal className="h-3.5 w-3.5" />
+                          ) : (
+                            <Award className="h-3.5 w-3.5" />
+                          )}
+                          {ach.medal}
                         </span>
-                        <span className="text-xs font-bold text-sage">
-                          {ach.medal ?? ach.year}
-                        </span>
-                      </div>
-                      <h3 className="mt-4 font-serif text-xl font-bold text-ink">
-                        {ach.title}
-                      </h3>
-                      <p className="mt-2 text-sm text-umber">{ach.description}</p>
+                      )}
                     </div>
-                    <p className="mt-4 border-t border-border-warm pt-3 text-xs font-semibold text-ink">
-                      {ach.recipients}
-                    </p>
+
+                    <div className="flex flex-1 flex-col justify-between p-6">
+                      <div>
+                        <p className="text-xs font-semibold text-ochre-dark">
+                          {ach.year}
+                        </p>
+                        <h3 className="mt-1 font-serif text-xl font-bold text-ink">
+                          {ach.title}
+                        </h3>
+                        <p className="mt-2 text-sm text-umber">
+                          {ach.description}
+                        </p>
+                      </div>
+                      <p className="mt-4 border-t border-border-warm pt-3 text-xs font-semibold text-ink">
+                        {ach.recipients}
+                      </p>
+                    </div>
                   </div>
-                </TiltCard3D>
               </StaggerItem>
             ))}
           </StaggerGrid>
@@ -661,7 +426,6 @@ export default function HomePage() {
         <StaggerGrid className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {featuredOfficials.map((person) => (
             <StaggerItem key={person.id}>
-              <TiltCard3D intensity={9}>
                 <div className="elevation-2 overflow-hidden rounded-3xl border border-border-warm bg-surface p-5 text-center h-full transition-colors duration-300 hover:border-ochre/60 hover:bg-ceramic-soft/65">
                   <img
                     src={person.image}
@@ -678,7 +442,6 @@ export default function HomePage() {
                     {person.bio}
                   </p>
                 </div>
-              </TiltCard3D>
             </StaggerItem>
           ))}
         </StaggerGrid>

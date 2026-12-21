@@ -1,24 +1,67 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
 import { eventsData } from "@/data/hallData";
 
 export function Showcase3DCarousel() {
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
   const items = eventsData.slice(0, 5);
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 640);
+    check();
+    window.addEventListener("resize", check, { passive: true });
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
+  useEffect(() => {
+    if (shouldReduceMotion || paused) return;
+    const timer = setInterval(() => {
+      setActive((p) => (p + 1) % items.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, [shouldReduceMotion, paused, items.length]);
 
   const prev = () => setActive((p) => (p - 1 + items.length) % items.length);
   const next = () => setActive((p) => (p + 1) % items.length);
 
   return (
-    <div className="relative py-6">
-      {/* 3D Perspective Stage */}
+    <div
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      className="relative py-6"
+    >
+      {/* Left & Right Frame Navigation Arrows */}
+      <button
+        type="button"
+        onClick={prev}
+        aria-label="Previous event"
+        className="absolute top-1/2 left-1 z-30 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-border-warm bg-surface/90 text-ink shadow-md backdrop-blur-sm transition-colors hover:bg-ceramic sm:left-3 sm:h-11 sm:w-11 cursor-pointer"
+      >
+        <ChevronLeft className="h-5 w-5" />
+      </button>
+
+      <button
+        type="button"
+        onClick={next}
+        aria-label="Next event"
+        className="absolute top-1/2 right-1 z-30 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-border-warm bg-surface/90 text-ink shadow-md backdrop-blur-sm transition-colors hover:bg-ceramic sm:right-3 sm:h-11 sm:w-11 cursor-pointer"
+      >
+        <ChevronRight className="h-5 w-5" />
+      </button>
+
+      {/* Perspective Stage */}
       <div
-        style={{ perspective: 1400 }}
-        className="relative mx-auto flex h-[430px] max-w-5xl items-center justify-center overflow-visible"
+        style={{ perspective: 1500 }}
+        className="relative mx-auto flex h-[410px] max-w-7xl items-center justify-center overflow-hidden px-10 sm:h-[430px] sm:overflow-visible sm:px-12"
       >
         {items.map((ev, idx) => {
           let offset = idx - active;
@@ -36,18 +79,18 @@ export function Showcase3DCarousel() {
               key={ev.id}
               onClick={() => setActive(idx)}
               animate={{
-                x: offset * 240,
-                z: isCenter ? 80 : -abs * 130,
-                rotateY: offset * -24,
-                scale: isCenter ? 1 : 0.84 - abs * 0.06,
-                opacity: isCenter ? 1 : 0.68 - abs * 0.16,
+                x: offset * (isMobile ? 165 : 305),
+                z: isCenter ? 90 : -abs * 115,
+                rotateY: offset * -20,
+                scale: isCenter ? 1 : 0.86 - abs * 0.06,
+                opacity: isCenter ? 1 : 0.78 - abs * 0.16,
               }}
-              transition={{ type: "spring", stiffness: 210, damping: 24 }}
+              transition={{ type: "spring", stiffness: 190, damping: 24 }}
               style={{
                 transformStyle: "preserve-3d",
                 zIndex: 20 - abs,
               }}
-              className="absolute w-[290px] cursor-pointer overflow-hidden rounded-3xl border border-ochre/30 bg-surface shadow-2xl sm:w-[340px]"
+              className="absolute w-[246px] cursor-pointer overflow-hidden rounded-3xl border border-ochre/30 bg-surface shadow-2xl sm:w-[340px]"
             >
               <div className="relative h-48 overflow-hidden">
                 <img
@@ -63,7 +106,7 @@ export function Showcase3DCarousel() {
 
               <div className="p-5">
                 <p className="text-xs font-semibold text-ochre-dark">
-                  {ev.date} • {ev.venue}
+                  {ev.venue}
                 </p>
                 <h3 className="mt-1.5 font-serif text-xl font-bold text-ink">
                   {ev.title}
@@ -87,37 +130,19 @@ export function Showcase3DCarousel() {
         })}
       </div>
 
-      {/* Controls */}
-      <div className="mt-4 flex items-center justify-center gap-3">
-        <button
-          type="button"
-          onClick={prev}
-          aria-label="Previous 3D card"
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-border-warm bg-surface text-ink shadow-xs transition-colors hover:bg-ceramic cursor-pointer"
-        >
-          <ChevronLeft className="h-5 w-5" />
-        </button>
-        <div className="flex items-center gap-1.5">
-          {items.map((it, i) => (
-            <button
-              key={it.id}
-              type="button"
-              onClick={() => setActive(i)}
-              aria-label={`Select ${it.title}`}
-              className={`h-2 rounded-full transition-all cursor-pointer ${
-                i === active ? "w-7 bg-ochre" : "w-2 bg-border-warm"
-              }`}
-            />
-          ))}
-        </div>
-        <button
-          type="button"
-          onClick={next}
-          aria-label="Next 3D card"
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-border-warm bg-surface text-ink shadow-xs transition-colors hover:bg-ceramic cursor-pointer"
-        >
-          <ChevronRight className="h-5 w-5" />
-        </button>
+      {/* Indicator Dots */}
+      <div className="mt-4 flex items-center justify-center gap-1.5">
+        {items.map((it, i) => (
+          <button
+            key={it.id}
+            type="button"
+            onClick={() => setActive(i)}
+            aria-label={`Select ${it.title}`}
+            className={`h-2 rounded-full transition-all cursor-pointer ${
+              i === active ? "w-7 bg-ochre" : "w-2 bg-border-warm"
+            }`}
+          />
+        ))}
       </div>
     </div>
   );

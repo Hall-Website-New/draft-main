@@ -291,11 +291,13 @@ export function PageHeader({
   title,
   subtitle,
   backdrop = "orbital-rings",
+  rightSlot,
 }: {
   badge: string;
   title: string;
   subtitle: string;
   backdrop?: BackdropVariant;
+  rightSlot?: React.ReactNode;
 }) {
   return (
     <section
@@ -309,17 +311,25 @@ export function PageHeader({
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
+          className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-ochre/30 bg-ceramic-soft px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-ochre-dark">
-            <span className="h-1.5 w-1.5 rounded-full bg-ochre" />
-            {badge}
-          </span>
-          <h1 className="mt-4 font-serif text-3xl font-bold tracking-tight text-ink sm:text-5xl">
-            {title}
-          </h1>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-umber sm:text-lg">
-            {subtitle}
-          </p>
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full border border-ochre/30 bg-ceramic-soft px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-ochre-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-ochre" />
+              {badge}
+            </span>
+            <h1 className="mt-4 font-serif text-3xl font-bold tracking-tight text-ink sm:text-5xl">
+              {title}
+            </h1>
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-umber sm:text-lg">
+              {subtitle}
+            </p>
+          </div>
+          {rightSlot && (
+            <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+              {rightSlot}
+            </div>
+          )}
         </motion.div>
       </div>
     </section>
