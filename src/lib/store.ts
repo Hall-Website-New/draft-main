@@ -1,4 +1,5 @@
 import fs from "fs/promises";
+import os from "os";
 import path from "path";
 import {
   notices as seedNotices,
@@ -58,7 +59,9 @@ interface HallDatabase {
   roomChangeRequests: RoomChangeRecord[];
 }
 
-const DB_DIR = path.join(process.cwd(), ".data");
+const DB_DIR = process.env.VERCEL
+  ? path.join(os.tmpdir(), "hall-portal-data")
+  : path.join(process.cwd(), ".data");
 const DB_FILE = path.join(DB_DIR, "hall-db.json");
 
 export function isSupabaseConfigured(): boolean {
